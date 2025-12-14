@@ -1,0 +1,67 @@
+1) Generate PRD.md
+2) npm init
+3) Configure Prettier and git
+4) Restart server using nodemon
+5) .env for handling secrets
+6) Define file strucutre
+6) Create express server
+7) Add postman
+8) Use sepration of concern in app.js and index.js
+9) Configure cors
+10) Standarise the response and into utils
+11) Defines the constants 
+12) connect to mongodb add in db folder then reconfigure index.js
+13) Building health check controllers
+    => Controllers contains the logic/function of our app 
+    => routes path 
+    => import into app.js
+    => more advanced version in utils
+14) Defining models for database in models
+15) creating hooks for encrpyting password before storing in the dataabase
+16) definig function in models to also verify and comapre value for authentication
+17) There are two types of token :
+with data => this is token is like json token
+with data token has two types:
+1) Access Token:
+Short lived token 
+2) Refresh Token:
+Long term token
+Both differ in terms of their lives, access token is saved in client not in db but refresh token lives inside db and client. So when the access token expires and the server send a code informing that access token has expired then the client sends its refresh token to server it checked with db refresh token and if they match we generate a new unique access token
+
+without data => one time token used user verification
+
+18) For mails:
+1) Prepare the content(present in utils)
+2) send email -> test mail platform
+3) All content present in mail.js
+
+
+19) Registration of user:
+1) take some data
+2) Validate data
+3) Check db if user exists
+4) Save the new user(access token,refresh token,general token, mail)
+5) user verification=> email
+6) Response back to the request
+
+first define the controllers then their respective routes,then app.js
+
+
+20) Validations for the various fields 
+we define a middleware which takes the request from the client and between the server
+(express-validator)
+middleware->validation->routes
+
+21) Defining Login 
+1) take data from user
+2) Validate
+3) if user exists
+4) if password is correct
+5) generate all token 
+6) send token in cookies
+express->cookiesparser->cookies
+
+22) Verifiction of jwt token 
+1) Verifies the access token in server to ensure islogged in, so instead of all controllers checking the code we can have middleware to check the accesstoken 
+
+23) Completing all paths,complete the validators and controllers
